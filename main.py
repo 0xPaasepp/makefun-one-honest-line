@@ -10,15 +10,13 @@ import sys
 
 
 def make():
-    template = (
-        "You call it a {ask}, then paste a {pic} and a {gesture}, "
-        "and expect me to {job} before lunch."
-    )
-    return template.format(
-        ask="quick question",
-        pic="blurry screenshot",
-        gesture="shrug",
-        job="rebuild your whole app",
+    ask = "quick question"
+    pic = "blurry screenshot"
+    gesture = "shrug"
+    job = "rebuild your whole app"
+    return (
+        f"You call it a {ask}, then paste a {pic} and a {gesture}, "
+        f"and expect me to {job} before lunch."
     )
 
 
