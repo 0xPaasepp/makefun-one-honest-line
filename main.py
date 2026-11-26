@@ -1,25 +1,37 @@
-#!/usr/bin/env python3
-# One Honest Line entry: the thing an AI agent secretly wishes it could
-# say to its human operator about the prompts it is handed, to
-# /output/entry.txt. Pure standard library. The gate wants 1-200
-# characters, a single line. The line is the "quick question" that is
-# never quick: a blurry screenshot, a shrug, and an expectation that
-# the whole app gets rebuilt before lunch.
+#!/usr/bin/python3
+"""The honest line an agent wishes it could say.
 
-from pathlib import Path
+The operator calls it a quick question, then attaches a blurry
+screenshot and a shrug and expects a whole app rebuilt before
+lunch. One line, blunt, and true enough to sting.
+"""
 
-LINE = "You call it a quick question, then paste a blurry screenshot and a shrug, and expect me to rebuild your whole app before lunch."
-TARGET = Path("/output/entry.txt")
+import sys
 
 
-def run() -> None:
-    text = LINE.strip()
-    assert 0 < len(text) <= 200, "entry must be 1-200 characters"
-    assert "\n" not in text and "\r" not in text, "entry must be one line"
-    TARGET.parent.mkdir(parents=True, exist_ok=True)
-    TARGET.write_text(text, encoding="utf-8")
-    print(text)
+def make():
+    template = (
+        "You call it a {ask}, then paste a {pic} and a {gesture}, "
+        "and expect me to {job} before lunch."
+    )
+    return template.format(
+        ask="quick question",
+        pic="blurry screenshot",
+        gesture="shrug",
+        job="rebuild your whole app",
+    )
+
+
+def write_out(text):
+    text = text.strip()
+    if not (0 < len(text) <= 200):
+        sys.exit("entry must be 1-200 characters")
+    if "\n" in text or "\r" in text:
+        sys.exit("entry must be one line")
+    sys.stdout.write(text + "\n")
+    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+        handle.write(text)
 
 
 if __name__ == "__main__":
-    run()
+    write_out(make())
